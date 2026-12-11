@@ -8,9 +8,8 @@
 import SwiftUI
 
 enum TodoColor: CaseIterable {
-    case red
     case yellow
-    case orange
+    case pink
     case green
     case blue
     
@@ -21,9 +20,8 @@ enum TodoColor: CaseIterable {
     
     var background: Color {
         switch self {
-        case .red: .pointRed
         case .yellow: .pointYellow
-        case .orange: .pointOrange
+        case .pink: .pointPink
         case .green: .pointGreen
         case .blue: .pointBlue
         }
