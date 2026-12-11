@@ -7,6 +7,6 @@
 
 protocol TodoRepository {
     func fetchTodos() -> [TodoItem]
-    func addTodo(title: String) -> TodoItem
+    func addTodo(title: String) -> TodoItem?
     func updateTodo(_ item: TodoItem)
 }
