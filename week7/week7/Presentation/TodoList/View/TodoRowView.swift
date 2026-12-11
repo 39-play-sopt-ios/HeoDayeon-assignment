@@ -18,6 +18,7 @@ struct TodoRowView: View {
             Text(item.title)
                 .paperlogy(.light, 24)
                 .foregroundStyle(.black)
+                .strikethrough(item.isCompleted)
             
             Spacer()
             
@@ -35,7 +36,7 @@ struct TodoRowView: View {
         .background(color.background)
         .overlay {
             if item.isCompleted {
-                Color.black.opacity(0.3)
+                Color.white.opacity(0.3)
             }
         }
         .clipShape(RoundedRectangle(cornerRadius: 12))
