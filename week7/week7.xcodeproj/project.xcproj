@@ -11,8 +11,21 @@
     ],
   },
   "files": [
-    { "kind": "folder", "path": "week7", "target-membership": [ "week7" ] },
     {
+      "kind": "folder",
+      "path": "week7",
+      "target-membership": [
+        "week7",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "week7",
+          "exclusions": [
+            "Info.plist",
+          ],
+        },
+      ],
+    }, {
       "kind": "group",
       "name": "Products",
       "children": [
@@ -39,6 +52,7 @@
         "DEVELOPMENT_TEAM": "5PB7526T4Y",
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "week7/Info.plist",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
         "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",
