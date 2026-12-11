@@ -9,7 +9,10 @@ final class MockTodoService: TodoService {
     private var storage: [TodoDTO] = [
         TodoDTO(todoID: 1, content: "7셈 기본 과제", isDone: true),
         TodoDTO(todoID: 2, content: "왕초스 과제", isDone: false),
-        TodoDTO(todoID: 3, content: "7셈 심화 과제", isDone: false)
+        TodoDTO(todoID: 3, content: "교수님께 메일 드리기", isDone: false),
+        TodoDTO(todoID: 4, content: "재활용 버리기", isDone: false),
+        TodoDTO(todoID: 5, content: "키친타올 사기", isDone: false),
+        TodoDTO(todoID: 6, content: "심화 과제 도전", isDone: false),
     ]
     
     func fetchTodos() -> [TodoDTO] {
