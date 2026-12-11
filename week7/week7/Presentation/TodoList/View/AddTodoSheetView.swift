@@ -38,7 +38,7 @@ struct AddTodoSheetView: View {
                 onAdd()
             } label: {
                 Text("추가")
-                    .paperlogy(.semiBold, 12)
+                    .paperlogy(.semiBold, 16)
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 12)

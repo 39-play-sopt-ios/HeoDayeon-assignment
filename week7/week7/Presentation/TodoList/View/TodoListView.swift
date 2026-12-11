@@ -14,23 +14,10 @@ struct TodoListView: View {
         ZStack(alignment: .bottomTrailing) {
             ScrollView {
                 VStack(alignment: .trailing) {
-                    VStack(alignment: .trailing, spacing: 8) {
-                        Text("오늘 남은 할 일")
-                            .paperlogy(.light, 20)
-                        
-                        HStack(alignment: .lastTextBaseline, spacing: 8) {
-                            Text("\(viewModel.remainingCount)")
-                                .paperlogy(.semiBold, 64)
-                                .foregroundStyle(.black)
-                            
-                            Text("/ \(viewModel.totalCount)")
-                                .paperlogy(.medium, 32)
-                                .foregroundStyle(.gray)
-                        }
-                    }
-                    .padding(.top, 100)
-                    .padding(.bottom, 40)
-                    .padding(.trailing, 20)
+                    TodoHeaderView(
+                        remainingCount: viewModel.remainingCount,
+                        totalCount: viewModel.totalCount
+                    )
                     
                     VStack(spacing: 8) {
                         ForEach(viewModel.todos) { item in
@@ -42,17 +29,7 @@ struct TodoListView: View {
                 }
             }
             
-            Button {
-                viewModel.openSheet()
-            } label: {
-                Text("+")
-                    .font(.system(size: 40))
-                    .foregroundStyle(.white)
-                    .frame(width: 60, height: 60)
-                    .background(.pointRed)
-                    .clipShape(Circle())
-                    .padding(.trailing, 12)
-            }
+            AddTodoButton(onTab: viewModel.openSheet)
         }
         .padding(.vertical, 16)
         .padding(.horizontal, 12)
