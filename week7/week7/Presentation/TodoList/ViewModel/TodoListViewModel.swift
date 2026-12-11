@@ -17,8 +17,8 @@ final class TodoListViewModel {
     var remainingCount: Int {
         todos.filter { !$0.isCompleted }.count
     }
-    var completedCount: Int {
-        todos.filter { $0.isCompleted }.count
+    var totalCount: Int {
+        todos.count
     }
     var canAdd: Bool {
         !newTitle.trimmingCharacters(in: .whitespaces).isEmpty
@@ -49,7 +49,7 @@ final class TodoListViewModel {
     
     func addTodo() {
         guard let newItem = addTodoUseCase.execute(title: newTitle) else { return }
-        todos = (todos + [newItem]).sortedByCompletion()
+        withAnimation { todos = (todos + [newItem]).sortedByCompletion() }
         newTitle = ""
         isSheetPresented = false
     }
@@ -60,6 +60,6 @@ final class TodoListViewModel {
         
         var newTodos = todos
         newTodos[index] = updated
-        todos = newTodos.sortedByCompletion()
+        withAnimation { todos = newTodos.sortedByCompletion() }
     }
 }

@@ -5,7 +5,7 @@
 //  Created by dayeon on 12/11/26.
 //
 
-struct TodoItem {
+struct TodoItem: Identifiable {
     let id: Int
     let title: String
     var isCompleted: Bool
